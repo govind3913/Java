@@ -1,4 +1,4 @@
-//Find the longest substring wihtout repeating characters
+package ds;//Find the longest substring wihtout repeating characters
 import java.util.*;
 
 public class LongestSubstring
