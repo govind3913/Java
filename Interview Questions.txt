@@ -181,26 +181,6 @@ Q) Explain about the volatile key word?
 Q) What is thread safety?
 	Thread safety is the avoidance of data races—situations in which data are set to either correct or incorrect values, depending upon the order in 	which multiple threads access and modify the data. When no sharing is intended, give each thread a private copy of the data
 
-Q How to solve this using AtomicInteger?
-	import java.util.concurrent.atomic.AtomicInteger;
-
-	public class Counter {
-
-	    private AtomicInteger count =
-	            new AtomicInteger(0);
-
-	    public void increment() {
-	        count.incrementAndGet();
-	    }
-
-	    public int getCount() {
-	        return count.get();
-	    }
-	}
-
-
-	Now, even if multiple threads call incrementAndGet() simultaneously, each increment is performed atomically.
-
 Q Why Wait and notify methods in Object class in java?
 	In Java, wait() and notify() are placed in the Object class because locks (monitors) belong to objects, not threads.
 
@@ -227,7 +207,30 @@ Q) What is the difference between queue and topic?
 		Inventory Service receives the event.
 		Notification Service receives the event.
 
-Q. Important AtomicInteger methods
+Q What is an AtomicInteger in java?
+	AtomicInteger is a thread-safe class in Java's java.util.concurrent.atomic package that allows you to perform atomic operations on an int value 	without using synchronized blocks or locks.
+
+Q How to solve this using AtomicInteger?
+	import java.util.concurrent.atomic.AtomicInteger;
+
+	public class Counter {
+
+	    private AtomicInteger count =
+	            new AtomicInteger(0);
+
+	    public void increment() {
+	        count.incrementAndGet();
+	    }
+
+	    public int getCount() {
+	        return count.get();
+	    }
+	}
+
+
+	Now, even if multiple threads call incrementAndGet() simultaneously, each increment is performed atomically.
+
+Q Important AtomicInteger methods ?
 	Method			Description
 	get()			Returns the current value
 	set(10)			Sets the value to 10
