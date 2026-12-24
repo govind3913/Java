@@ -17,6 +17,22 @@ Q How to collect all db calls result and consolidate the all calls result?
         	// Block until all complete (or use .thenRun() for non-blocking)
         	allFutures.join();
 
+Q) What is the difference between Feature and completable Feature ?
+
+	Feature			Future (Java 5)				CompletableFuture (Java 8)
+	Retrieving Results	Blocks the thread with .get().		Non-blocking callbacks (.thenAccept(), .thenApply()).
+	Chaining Tasks		Not supported.				Supported natively (.thenCompose()).
+	Combining
+	   Multiple Tasks	Manual thread management required.	Built-in methods (.thenCombine(), .allOf(), .anyOf()).
+	Manual Completion	Cannot be manually completed.		Can be completed explicitly with .complete().
+	Exception Handling	Basic try-catch around .get().		Functional error handling
+
+Q) What is completable feature and it usage?
+	CompletableFuture<T> represents the eventual result of a computation. It lets you chain steps that depend on earlier results and combine results 	from independent tasks.
+	This class uses two static methods for starting Asynchronous tasks.
+		supplyAsync(): Executes an asynchronous task that returns a value.
+		runAsync(): Executes an asynchronous task that does not return a value.
+
 
 Q) What are the features in java8 ?
 		• Lambda Expressions. :	Allow you to write concise, anonymous functions ((parameters) -> expression) to pass behavior as method arguments 					and reduce boilerplate code.
@@ -38,6 +54,7 @@ Q) What are the features in java8 ?
 		• Metaspace (PermGen Removal): Replaced the fixed-size Permanent Generation heap space with Metaspace, which dynamically allocates native 						memory for class metadata.
 		• Nashorn JavaScript Engine: Replaced the older Rhino engine to allow faster execution of JavaScript code on the JVM, accompanied by the jjs 						command-line tool.
 		• New Command-Line Tools. Introduced jdeps to analyze class-level package dependencies.
+
 
 Q What are the Java21 Features?
 	 Virtual threads: JDK 21 has introduced virtual threads to the Java platform, where as they can do tasks quickly without allocating much resources 			  and space in the memory.
@@ -78,7 +95,7 @@ Q) How thread communication will happen in java?
 	notifyAll(): It wakes up all the threads called wait() on the same object.
 	JOIN : Thread.loin will communicate with other thread
 
-	
+
 Q) What is semaphores?
 	we use semaphore in the thread synchronization. It is used to control access to a shared resource that uses a counter variable. Java also provides a Semaphore class that contains constructors and various methods to control access over the shared resource.
 	If counter > 0, access to shared resources is provided.
@@ -107,7 +124,7 @@ Q) What is the difference between Runnable and callable interfaces?
 			  We can’t create a thread by passing callable as a parameter.
 			  Callable can return results. Callable’s call() method contains the “throws Exception” clause, so we can easily propagate checked 				exceptions further
 		import java.util.concurrent.*;
-		
+
 		public class CallableExample {
     			public static void main(String[] args) {
         			ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -157,10 +174,10 @@ Q) What is the difference between Runnable and callable interfaces?
         		executor.shutdown();
     		}
 
-	  
+
 Q) Explain about the volatile key word?
 	A volatile keyword is used to modify the value of a variable by different threads. It is also used to make classes thread-safe. It means that 	multiple threads can use a method and instance of the classes at the same time without any problem.
-	
+
 Q) What is thread safety?
 	Thread safety is the avoidance of data races—situations in which data are set to either correct or incorrect values, depending upon the order in 	which multiple threads access and modify the data. When no sharing is intended, give each thread a private copy of the data
 
@@ -185,7 +202,7 @@ Q How to solve this using AtomicInteger?
 	Now, even if multiple threads call incrementAndGet() simultaneously, each increment is performed atomically.
 
 Q Why Wait and notify methods in Object class in java?
-	In Java, wait() and notify() are placed in the Object class because locks (monitors) belong to objects, not threads.	
+	In Java, wait() and notify() are placed in the Object class because locks (monitors) belong to objects, not threads.
 
 Q) What is the difference between wait and sleep?
 	Wait: 	Wait() wait means staying put or holding off until a specific time
@@ -199,7 +216,7 @@ Q) What is the difference between wait and sleep?
 		Sleep() method does not release the lock on object during Synchronization.
 		There is no need to call sleep() from Synchronized context.
 		Sleep() is a static method.
-		Sleeping time completed, it becomes eligible to run again, and the scheduler runs it as soon as CPU time is available 
+		Sleeping time completed, it becomes eligible to run again, and the scheduler runs it as soon as CPU time is available
 
 Q) What is the difference between queue and topic?
 	Queue: Point-to-point communication (one message is processed by one consumer).
@@ -229,7 +246,7 @@ Q What is CAS in AtomicInteger?
 	2. Compare it with the expected value.
 	3. If they match, update it with the new value.
 	4. If they do not match, the update fails.
-	Example:	
+	Example:
 	AtomicInteger count = new AtomicInteger(10);
 
 	boolean updated = count.compareAndSet(10, 20);
@@ -246,7 +263,7 @@ Q. AtomicInteger vs synchronized
 	No explicit locking required			Requires lock acquisition
 	Suitable for simple atomic updates		Suitable for protecting multiple operations
 	Generally efficient under low contention	Threads may block waiting for the lock
-	Cannot make multiple unrelated operations 
+	Cannot make multiple unrelated operations
 	atomic automatically				Can protect a larger critical section
 
 Q. AtomicInteger vs volatile int
@@ -255,24 +272,24 @@ Q. AtomicInteger vs volatile int
 	Provides atomic updates			Provides visibility guarantees
 	Supports increment/decrement safely	Does not make count++ atomic
 	Supports CAS operations			Does not support CAS directly
-	
+
 	Example:
 	volatile int count = 0;
-	
+
 	count++; // Not thread-safe
-	
-	
+
+
 	Although volatile ensures visibility of updates between threads, it does not make the read-modify-write operation atomic.
-	
+
 Q. Real-world example
 	Suppose multiple users access an application, and you want to maintain a thread-safe request counter.
 	import java.util.concurrent.atomic.AtomicInteger;
-	
+
 	public class RequestCounter {
-	
+
 	    private final AtomicInteger totalRequests =
 	            new AtomicInteger(0);
-	
+
 	    public void recordRequest() {
 	        totalRequests.incrementAndGet();
 	    }
@@ -286,10 +303,10 @@ Q. Real-world example
 	Every request increments the counter safely, even when multiple threads execute simultaneously.
 	Interview-ready answer
 	"AtomicInteger is a thread-safe integer class available in the Java concurrency package. It provides atomic operations such as increment, decrement, 	add and compare-and-set without requiring explicit synchronization. Internally, it uses low-level atomic operations, commonly CAS, to prevent race 	conditions. It is useful for counters and shared integer values in multithreaded applications."
-	
+
 	Important follow-up interview question: What is the difference between AtomicInteger, LongAdder and synchronized? This is frequently asked in Java 	concurrency interviews.
-	
-	
+
+
 Q) How to create Immutable class ?
 	The class must be declared as final so that child classes can’t be created.
 	Data members in the class must be declared private so that direct access is not allowed.
@@ -322,9 +339,9 @@ Q)What are the stream terminal operators and intermediate operators in stream?
 		collect,
 		anymatch,min,max, toarray
 
-Q)What is the difference between Stream and parallel stream?	
+Q)What is the difference between Stream and parallel stream?
 Feature		stream() (Sequential)							parallelStream() (Parallel)
-Execution	Processes elements one by one in a single thread 
+Execution	Processes elements one by one in a single thread
 		(the calling thread).							Splits elements into chunks and processes them 														simultaneously using multiple threads via Java's ForkJoinPool.
 Order		Deterministic. Preserves the encounter order of the collection.		Non-deterministic. Output order is not guaranteed unless you 												explicitly enforce it (e.g., using forEachOrdered()).
 Overhead	Minimal setup overhead.							Higher overhead due to splitting data, managing threads, and merging 											results.
@@ -339,7 +356,7 @@ Q) What are the uses of Stream ?
 	Process  Streams offer a more functional and declarative approach, enhancing code readability and often leading to concise and elegant solutions
 	Stream API is a way to express and process collections of objects.
 	Enable us to perform operations like filtering, mapping, reducing and sorting.
-	
+
 Q What is functional interface?
 	A interface have only one abstract method, that interface treated as functionalinterface
 	if an interface has more than one abstract method, it is not a functional interface, even if you put @FunctionalInterface on the interface or on a 	method
@@ -350,7 +367,7 @@ Q What is functional interface?
 
 QWhy functional interface has only one abstract method?
 	to eliminate ambiguity for the compiler when mapping a lambda expression or method reference
-	
+
 Q) Is serialization mandatory in java?
 	If pass any object through network yes
 	Serialization in Java allows us to convert an Object to stream that we can send over the network or save it as file or store in DB for later usage. 	Deserialization is the process of converting Object stream to actual Java Object to be used in our program.
@@ -358,17 +375,17 @@ Q) Is serialization mandatory in java?
 Q) How to deserialize the Object in java?
 	FileInputStream file = new FileInputStream(filename);
             ObjectInputStream in = new ObjectInputStream(file);
-             
+
             // Method for deserialization of object
             object1 = (Demo)in.readObject();
 
 Q) How to serialize the object in java?
 	FileOutputStream file = new FileOutputStream(filename);
             ObjectOutputStream out = new ObjectOutputStream(file);
-             
+
             // Method for serialization of object
             out.writeObject(object);
- 
+
 
 Q) In array of strings find out words with starting with # and no duplicate?
 	String[] strarr= { "I am a #java programmer",
@@ -383,10 +400,10 @@ Q) print the unique elements in list ?
             = Numbers.stream().distinct().collect(
                 Collectors.toList());
 	list.stream().filter(i->Collections.frequency(list,i)>1).collect(Collectors.toSet());
-				
+
 Q) print the non repeating characters from a string ?
 		for(int i = 0; i < str.length(); i++){
-            arr[str.charAt(i)]++; 
+            arr[str.charAt(i)]++;
         }
         System.out.println ("Non Repeating characters are");
         for (int i = 0; i < 256; i++)
@@ -407,24 +424,24 @@ Q) print the non repeating characters from a string ?
              .entrySet().stream()                       // EntrySet stream
              .filter(entry -> entry.getValue() == 1L)   // extracts characters with a count of 1
              .map(entry -> entry.getKey())              // get the keys of EntrySet
-             .findFirst().get(); 
+             .findFirst().get();
 
 Q) Find the number of occurrences of characters in string?
-	String str= "Communication";  
+	String str= "Communication";
 	Map<String, Long> result = Arrays.stream(str.split("")).map(String::toLowerCase).collect(
-	Collectors.groupingBy(s -> s, LinkedHashMap::new, Collectors.counting()));  
-	System.out.println(result); 
-		
+	Collectors.groupingBy(s -> s, LinkedHashMap::new, Collectors.counting()));
+	System.out.println(result);
+
 Q) What is the interface and abstract class?
 	The Abstract class and Interface both are used to have abstraction. An abstract class contains an abstract keyword on the declaration whereas an 	Interface is a sketch that is used to implement a class.
-	
 
 
-Q) what is finally ? how to stop the finally block execution?	
+
+Q) what is finally ? how to stop the finally block execution?
 	Finally block is must be executable block. System.exit() is stop to execute the finally block
-	
+
 Q) Exception hierarchy in java?
-			Object			   
+			Object
 			  |
 			  V
 		      Throwable
@@ -440,20 +457,20 @@ Q) Exception hierarchy in java?
 	-----------------		------------------------
 	|	|	|		|			|
 	V	V	V		V			V
-    StackOver  Virtual Out of	   Checked Exceptions	   Unchecked Exceptions(Runtime Exceptions)	
+    StackOver  Virtual Out of	   Checked Exceptions	   Unchecked Exceptions(Runtime Exceptions)
     flow Error memory  Memory           |			|
 		Error  Error		V			V
-				   I/O Exceptions       NullPointerException     
+				   I/O Exceptions       NullPointerException
 				   SQL EXceptions       ArithmeticException
 
 
 
 Q) How to create custom exception in java?
-	public class WrongFileNameException extends Exception {  
-		public WrongFileNameException(String errorMessage) {  
-			super(errorMessage);  
-		}  
-	}  
+	public class WrongFileNameException extends Exception {
+		public WrongFileNameException(String errorMessage) {
+			super(errorMessage);
+		}
+	}
 Q) What is the difference between throws and throw?
 	Throw:     Java throw keyword is used throw an exception explicitly in the code, inside the function or the block of code.
 		   Using throws keyword, we can declare both checked and unchecked exceptions. However, the throws keyword can be used to propagate checked 		   exceptions only.
@@ -465,13 +482,13 @@ Q) What is the difference between throws and throw?
 		   The throws keyword is followed by class names of Exceptions to be thrown.
 		   throws is used with the method signature.
 		   We can declare multiple exceptions using throws keyword that can be thrown by the method. For example, main() throws IOException, 			   SQLException.
-			
+
 Q) Can we achieve polymorphism using interfaces?
 	Yes
-	
+
 Q) What is the use of the optional class in java8?
-	Java introduced a new class Optional in jdk8. It is a public final class and used to deal with NullPointerException in Java application. 
-	You must import java.util package to use this class. 
+	Java introduced a new class Optional in jdk8. It is a public final class and used to deal with NullPointerException in Java application.
+	You must import java.util package to use this class.
 	It provides methods which are used to check the presence of value for particular variable.
 	EX: Optional<string> name = Optional.of("Govind");
 	    Optional<String> missing =  Optional.empty();
@@ -486,7 +503,7 @@ Q) What is the difference between String,String builder and string buffer?
 			StringBuilder is more efficient than StringBuffer.
 			repeatedly changing the text and concatenation of the text
 			StringBuilder was introduced in Java 1.5
-	
+
 Q) What is the heap and stack memory and difference between them and why stack memory is faster?
 	Stack : 	It’s a temporary memory allocation scheme where the data members are accessible only if the method( ) that contained them is 				currently running.
 			It allocates or de-allocates the memory automatically as soon as the corresponding method completes its execution.
@@ -517,15 +534,15 @@ Q) What is the heap and stack memory and difference between them and why stack m
 			Hierarchical data type structure
 			Heap memory allocation is preferred in the linked list
 			Larger than stack memory.
-			
-	
+
+
 Q) Explain about the static keyword?
-	The static keyword is a non-access modifier in Java that is applicable for the following: 
-	Blocks :     If you need to do the computation in order to initialize your static variables, you can declare a static block that gets executed 			     exactly once, when the class is first loaded. 
+	The static keyword is a non-access modifier in Java that is applicable for the following:
+	Blocks :     If you need to do the computation in order to initialize your static variables, you can declare a static block that gets executed 			     exactly once, when the class is first loaded.
 	Variables :  When a variable is declared as static, then a single copy of the variable is created and shared among all objects at the class level. 		     Static variables are, essentially, global variables. All instances of the class share the same static variable.
-	Methods :    When a method is declared with the static keyword, it is known as the static method. The most common example of a static method is the 		     main( ) method. As discussed above, Any static member can be accessed before any objects of its class are created, and without 			     reference to any object. Methods declared as static have several restrictions: 
+	Methods :    When a method is declared with the static keyword, it is known as the static method. The most common example of a static method is the 		     main( ) method. As discussed above, Any static member can be accessed before any objects of its class are created, and without 			     reference to any object. Methods declared as static have several restrictions:
 	Classes :    Use the static variable for the property that is common to all objects. For example, in class Student, all students share the same   		     college name. Use static methods for changing static variables.
-	
+
 Q) What is the difference between fail-fast and fail-safe?
 	Fail fast: Iterators in java are used to iterate over the Collection objects.Fail-Fast iterators immediately throw ConcurrentModificationException 		   if there is structural modification of the collection. Structural modification means adding, removing any element from collection while a 		   thread is iterating over that collection. Iterator on ArrayList, HashMap classes are some examples of fail-fast Iterator.
 	Fail-Safe: iterators don’t throw any exceptions if a collection is structurally modified while iterating over it. This is because, they operate on   		   the clone of the collection, not on the original collection and that’s why they are called fail-safe iterators. Iterator on   			   CopyOnWriteArrayList, ConcurrentHashMap classes are examples of fail-safe Iterator.
@@ -535,20 +552,25 @@ Q) What is the difference between IdentityHashMap and LinkedHashMap?
 		It checks keys using == (reference equality) and System.identityHashCode(), intentionally violating the standard Map contract
 		Does not maintain the ordering guarantees
 		It uses a linear-probing hash table array
-		object identity (==), changing a key's internal fields doesn't change its identity		
+		object identity (==), changing a key's internal fields doesn't change its identity
 	LinkedHashMap:
 		It checks key equality with equals() and computes bucket positions with hashCode()
-		Maintains predictable iteration order—either insertion order by default or access order when configured	
+		Maintains predictable iteration order—either insertion order by default or access order when configured
 		It uses hash buckets combined with a doubly-linked list to track entry order
-		It relies on hashCode() and equals(), mutating a key after insertion can break lookups 
+		It relies on hashCode() and equals(), mutating a key after insertion can break lookups
 
 Q) How hash map works internally?
 	is basically an array of buckets (also known as bucket table of HashMap) where each bucket uses linked list to hold elements. A linked list is a 	list of nodes where each node contains a key-value pair.
 	In simple words, a bucket is a linked list of nodes where each node is an object of class Node<K,V>. The key of the node is used to obtain the hash 	value and this hash value is used to find the bucket from Bucket Table
-	
+
 	To improve the working of HashMap, Java 8 made updates to the internal implementation workflow. Once a certain threshold level is reached, the 	values are now automatically stored in a red-black tree manner rather than a linked list
 	Threshold value :8
-	
+
+Q How does resizing happening in HashMap?
+	The capacity of the HashMap doubles when it reaches certain threshold. The threshold depend on the initial capacity and load factor of the HashMap.
+	Initial capacity of HashMap  is 16 and load factor is 0.75 the threshold value is 12
+	When  trying  to add 13 entry the resize clicks in
+
 Q) Explain final, finally and finalize?
 	Final :final (lowercase) is a reserved keyword in java. We can’t use it as an identifier, as it is reserved. We can use this keyword with variables, 		methods, and also with classes. The final keyword in java has a different meaning depending upon whether it is applied to a variable, class, 		or method.
 		   final with Variables: The value of the variable cannot be changed once initialized.
@@ -583,11 +605,11 @@ Q What is the difference between HashMap and HashTable?
 	Both HashTable and HashMap store key-value pairs using hashing, but they differ mainly in synchronization and handling null.
 		HashMap						HashTable
 		Not Synchronized not threadsafe	                Synchronized methods thread-safe for individual operations
-		 for concurrent modifications		
+		 for concurrent modifications
 		Allow one null key and multiple null values	not allows either null key or value
 		faster when  synchronization is not needed	Often slower due to synchronization
-		
-					
+
+
 Q) What is the difference between array and arrayList?
 	Array:  An array is a dynamically-created object. It serves as a container that holds the constant number of values of the same type. It has a     		  contiguous memory location
 		  Array is static in size.
@@ -611,8 +633,8 @@ Q) What is the difference between array and arrayList?
 		   ArrayList provides the size() method to determine the size of ArrayList.
 		   Java provides the add() method to add elements in the ArrayList.
 		   ArrayList is always single-dimensional.
-	
-	
+
+
 Q) Explain about the concurrent hash map?
 	The underlined data structure for ConcurrentHashMap is Hashtable.
 	ConcurrentHashMap class is thread-safe i.e. multiple threads can operate on a single object without any complications.
@@ -621,13 +643,13 @@ Q) Explain about the concurrent hash map?
 	The default concurrency-level of ConcurrentHashMap is 16.
 	In ConcurrentHashMap, at a time any number of threads can perform retrieval operation but for updated in the object, the thread must lock the 	particular segment in which the thread wants to operate. This type of locking mechanism is known as Segment locking or bucket locking. Hence at a 	time, 16 update operations can be performed by threads.
 	Inserting null objects is not possible in ConcurrentHashMap as a key or value.
-	
+
 Q) when can use the linkedlist and arrayList?
 	LinkedList should be used where modifications to a collection are frequent like addition/deletion operations. LinkedList is much faster as compare 	to ArrayList in such cases. In case of read-only collections or collections which are rarely modified, ArrayList is suitable.
 
 Q) What is the difference weak reference,Strong  and soft references?
 	Strong References :	This is the default type/class of Reference Object. Any object which has an active strong reference are not eligible for 				garbage	collection. The object is garbage collected only when the variable which was strongly referenced points to null.
-	
+
 	Weak References	  : 	Weak Reference Objects are not the default type/class of Reference Object and they should be explicitly specified while 				using them.
 			   	This type of reference is used in WeakHashMap to reference the entry objects .
 			   	If JVM detects an object with only weak references (i.e. no strong or soft references linked to any object), this 					object will be marked for garbage collection.
@@ -637,7 +659,7 @@ Q) What is the difference weak reference,Strong  and soft references?
 	Soft References	  : 	In Soft reference, even if the object is free for garbage collection then also its not garbage collected, until JVM is in 				need of memory badly. The objects gets cleared from the memory when JVM runs out of memory. To create such references 					java.lang.ref.SoftReference class is used.
 
 	Phantom References: 	The objects which are being referenced by phantom references are eligible for garbage collection. But, before removing them 				from the memory, JVM puts them in a queue called ‘reference queue’ . They are put in a reference queue after calling 					finalize() method on them. To create such references java.lang.ref.PhantomReference class is used.
-	
+
 
 Q) How to detect memory leaks in java
 	Common causes for these memory leaks are:
@@ -652,8 +674,8 @@ Q) How to detect memory leaks in java
 		Verbose Garbage Collection
 		Using Heap Dumps
 
-	
-Q) How do you store unique elements in arrayList?                                                                       
+
+Q) How do you store unique elements in arrayList?
 	While converting ArrayList to HashSet all the duplicate values are removed and as a result, unique values are obtained.
 
 Q) What is the difference between list and set?
@@ -663,11 +685,11 @@ Q) What is the difference between list and set?
 
 	Set<E>: A collection that contains no duplicate elements. More formally, sets contain no pair of elements e1 and e2 such that e1.equals(e2), and at 		most one null element. As implied by its name, this interface models the mathematical set abstraction.
 		It not preserve the insertion order
-	
+
 Q) How to use the Trywith resource(auto closable)?
 	Java 7:
 		try(FileOutputStream fileOutputStream =newFileOutputStream("/java7-new-features/src/abc.txt")){}
-		try(FileOutputStream fileOutputStream =new FileOutputStream("/java7-new-features/src/abc.txt");  
+		try(FileOutputStream fileOutputStream =new FileOutputStream("/java7-new-features/src/abc.txt");
 			InputStream input = new FileInputStream("/java7-new-features/src/abc.txt")){ }
 	Java 9:
 		static String readData(String message) throws IOException {
@@ -679,46 +701,46 @@ Q) How to use the Trywith resource(auto closable)?
    }
 
 Q) How tree set work on employee object?
-	The TreeSet stores the objects in the ascending order, which is a natural ordering of a tree. We can also specify a comparator to sort the elements 	based on it during the creation of the TreeSet. It implements the SortedSet and NavigableSet interface to maintain and navigate the order of the 	elements.		
-	
+	The TreeSet stores the objects in the ascending order, which is a natural ordering of a tree. We can also specify a comparator to sort the elements 	based on it during the creation of the TreeSet. It implements the SortedSet and NavigableSet interface to maintain and navigate the order of the 	elements.
+
 Q) Why default methods in interfaces?
 	The most important use of default methods in interfaces is to provide additional functionality to a given type without breaking down the 	implementing classes
-	
-	
+
+
 Q) What is string constant pool?
 	The String constant pool is a special memory area. When we declare a String literal, the JVM creates the object in the pool and stores its reference 	on the stack. Before creating each String object in memory, the JVM performs some steps to decrease the memory overhead
-	When the system loads the classes, String literals of all classes go to the application-level pool. It is because of the fact that equal String 	literals of different classes have to be the same Object. In these situations, data in the pool should be available to each class without any 	dependency.	
-	
+	When the system loads the classes, String literals of all classes go to the application-level pool. It is because of the fact that equal String 	literals of different classes have to be the same Object. In these situations, data in the pool should be available to each class without any 	dependency.
+
 Q) What is the difference between comparable and comparator?
-	Comparable : 
+	Comparable :
 			Comparable provides a single sorting sequence. In other words, we can sort the collection on the basis of a single element such as   			id, name, and price.
 			Comparable affects the original class, i.e., the actual class is modified.
 			Comparable provides compareTo() method to sort elements.
 			Comparable is present in java.lang package.
 			We can sort the list elements of Comparable type by Collections.sort(List) method.
-	
-	Comparator : 
+
+	Comparator :
 			The Comparator provides multiple sorting sequences. In other words, we can sort the collection on the basis of multiple elements 			such as id, name, and price etc.
 			Comparator doesn't affect the original class, i.e., the actual class is not modified.
 			Comparator provides compare() method to sort elements.
 			A Comparator is present in the java.util package.
 			We can sort the list elements of Comparator type by Collections.sort(List, Comparator) method.
-	
-	
+
+
 Q) How to do custom sorting on array list?
 	arrayList.sort(Comparator.comparing(MyObject::getStartDate));
 	arrayList.sort((o1, o2) -> o1.getStartDate().compareTo(o2.getStartDate()));
 	Collections.sort(Database.arrayList, (o1, o2) -> o1.getStartDate().compareTo(o2.getStartDate()));
-	
+
 	public class CustomComparator implements Comparator<MyObject> {
     		@Override
 		public int compare(MyObject o1, MyObject o2) {
         		return o1.getStartDate().compareTo(o2.getStartDate());
 		}
 	}
-	
+
 	Collections.sort(Database.arrayList, new CustomComparator
-	
+
 	Collections.sort(Database.arrayList, new Comparator<MyObject>() {
     		@Override
 		public int compare(MyObject o1, MyObject o2) {
@@ -730,7 +752,7 @@ Q) How to do custom sorting on array list?
 
 Q) Base64 authentication in spring and how it will work?
 	With Basic Authentication, clients send it's Base64 encoded credentials with each request, using HTTP [Authorization] header . That means each 	request is independent of other request and server does not maintain any state information for the client. This header will be sent with each 	request.
-	
+
 Q) What is the difference between spring and hibernate?
 	Spring: Spring is useful for transaction management, aspect-oriented programming, and dependency injection.
 			Spring has a number of modules such as Spring core, Spring MVC, Spring Security, Spring JDBC & more.
@@ -742,10 +764,10 @@ Q) What is the difference between spring and hibernate?
 			Hibernate provides Object-Relational Persistence and Query service for applications.
 			Hibernate provides a lot of feasibility while dealing with the database.
 
-	   
+
 Q) What is cross origin error or domain error?
 	Cross-Origin Resource Sharing (CORS) is a standard that allows a server to relax the same-origin policy. This is used to explicitly allow some cross-origin requests while rejecting others. For example, if a site offers an embeddable service, it may be necessary to relax certain restrictions.
-	
+
 
 Q) How do you check the health of the application in spring?
 	Spring Boot provides an inbuilt health check service to check the connectivity of your application.
@@ -753,25 +775,25 @@ Q) How do you check the health of the application in spring?
 
 Q) What is spring IOC ?
 	Spring IoC is the mechanism to achieve loose-coupling between Objects dependencies. To achieve loose coupling and dynamic binding of the objects at runtime, objects dependencies are injected by other assembler objects.
-	
-	
+
+
 Q) What is spring cloud?
 	https://spring.io/blog/2014/06/03/introducing-spring-cloud
-	
+
 Q) spring bean scopes(prototype and singleton)?
-		The spring framework provides five scopes for a bean. We can use three of them only in the context of web-aware Spring ApplicationContext 		and the rest of the two is available for both IoC container and Spring-MVC container. 
-		The following are the different scopes provided for a bean: 
+		The spring framework provides five scopes for a bean. We can use three of them only in the context of web-aware Spring ApplicationContext 		and the rest of the two is available for both IoC container and Spring-MVC container.
+		The following are the different scopes provided for a bean:
     Singleton: Only one instance will be created for a single bean definition per Spring IoC container and the same object will be shared for each request 	       made for that bean.
     Prototype: A new instance will be created for a single bean definition every time a request is made for that bean.
     Request:   A new instance will be created for a single bean definition every time an HTTP request is made for that bean. But Only valid in the context 		of a web-aware Spring ApplicationContext.
     Session:   Scopes a single bean definition to the lifecycle of an HTTP Session. But Only valid in the context of a web-aware Spring ApplicationContext.
     Global-Session: Scopes a single bean definition to the lifecycle of a global HTTP Session. It is also only valid in the context of a web-aware Spring 		ApplicationContext.
-	
-		   	
-	
+
+
+
 Q) What is the difference between @Name and @Qualifier?
 	@Named is a Java standard (JSR 330), @Qualifier is used only for Spring; latest versions of Spring recognize both. I'd use @Named because @Qualifier 	is rather used to solve ambiguities where you have two or more beans of the same type.
-	
+
 Q) How do you create beans based on the condition?
 
 	@Component
@@ -788,8 +810,8 @@ Q) How do you create beans based on the condition?
 	}
 	Component
 	@Conditional(AuditEnabledCondition.class)
-	public class DefaultAuditService implements AuditService {    
-    
+	public class DefaultAuditService implements AuditService {
+
 		// Other code.
 	}
 	@Configuration
@@ -802,20 +824,20 @@ Q) How do you create beans based on the condition?
 	@ConditionalOnExpression( "${module.enabled:true} and ${module.submodule.enabled:true}")
 	@ConditionalOnResource(resources = "/logback.xml")
 	@ConditionalOnClass(name = "this.clazz.does.not.Exist")
-	
-Q) What is the difference between @QueryPath and @Path? 
+
+Q) What is the difference between @QueryPath and @Path?
 	Path parameter is a part of the URL and takes you to end-point/resources and give you the result of query from that resources.
 	Query parameter is NOT a part of the URL and they are added to the url after the ? mark, as key and value it is filtering the result of query. the end point/resource is same but it acts like a search button and filter the result and returns the response.
-	
-	
+
+
 Q) What are the design patterences in microservices?
 	https://javarevisited.blogspot.com/2021/09/microservices-design-patterns-principles.html#axzz7rzNZPPZc
 	https://www.edureka.co/blog/microservices-design-patterns
-	
-Q) When @Modifying using in repository native query in Spring JPA? 
+
+Q) When @Modifying using in repository native query in Spring JPA?
 	 For updating queries, we must add the @Modifying annotation.
 	 The @Modifying annotation is used to enhance the @Query annotation so that we can execute not only SELECT queries, but also INSERT, UPDATE, DELETE, and even DDL queries.
-	 
+
 
 
 Q) What are the JDBC drivers and types?
@@ -850,38 +872,38 @@ Q) What are the JDBC drivers and types?
 		If your Java application is accessing multiple types of databases at the same time, type 3 is the preferred driver.
 		Type 2 drivers are useful in situations, where a type 3 or type 4 driver is not available yet for your database.
 		The type 1 driver is not considered a deployment-level driver, and is typically used for development and testing purposes only.
-		
 
-						
+
+
 Q) What is the difference between request body and request mapping?
 	RequestMapping : This is one of the basic annotations in Spring that maps HTTP requests with methods. This is used to map the request into the 	specific method in Spring.
 	GetMpping :HTTP GET requests are mapped to appropriate handler methods using the Spring
 	@GetMapping - shortcut for @RequestMapping(method = RequestMethod.GET)
 
-	
+
 Q) How the update the cache object, that object updated by the another way?
 Q) Spring bean life cycle(Post bean processor and how do you define)?
 	Bean life cycle is managed by the spring container. When we run the program then, first of all, the spring container gets started. After that, the 	container creates the instance of a bean as per the request, and then dependencies are injected. And finally, the bean is destroyed when the spring 	container is closed.
-	
+
 Q) Autowiring types ?
 	no 	:   It is the default autowiring mode. It means no autowiring bydefault.
 	byName	:   The byName mode injects the object dependency according to name of the bean. In such case, property name and bean name must be same.  It 		    internally calls setter method.
 	byType  :   The byType mode injects the object dependency according to type. So property name and bean name can be different. It internally calls 			setter method.
 	constructor:	The constructor mode injects the dependency by calling the constructor of the class. It calls the constructor having large number of 			parameters.
-	
-	
+
+
 Q) Factory desing pattern in spring?
 Q) Third highest salary of the employee?
 	select * from(select ename, sal, dense_rank() over(order by sal desc)r from Employee) where r=&n;
 	select * from Employee ORDER BY `sal` DESC limit 5,1; 6th highest salary
-	
-	
+
+
 Q) Spy and mockito difference?
 	https://stackoverflow.com/questions/28295625/mockito-spy-vs-mock
-	
+
 Q) What is the difference between mockito and power mocito?
 	PowerMockito is a PowerMock's extension API to support Mockito. It provides capabilities to work with the Java Reflection API in a simple way to 	overcome the problems of Mockito, such as the lack of ability to mock final, static or private methods.
-	
+
 Q) What is spring spec and what is the use?
 Q) What are the different types of lock in hibernate when to use them?
 	Optimistick lock: In Optimistic Locking, the transaction doesn't lock the entity immediately. Instead, the transaction commonly saves the entity's 	state with a version number assigned to it.
@@ -893,11 +915,11 @@ Q) What are the different types of lock in hibernate when to use them?
 				  query.getResultList()
 			entityManager.lock(resultStudent, LockModeType.PESSIMISTIC_WRITE);//lock
 			entityManager.refresh(resultStudent, LockModeType.PESSIMISTIC_FORCE_INCREMENT);//refresh
-			
+
 		@NamedQuery(name="lockStudent",
 		query="SELECT s FROM Student s WHERE s.id LIKE :studentId",
 		lockMode = PESSIMISTIC_READ)
-	
+
 Q) What is criteria in hibernate?
 	Criteria in Hibernate to run update or delete queries or any DDL statements. Hibernate Criteria query is only used to fetch the results from the      	database using object oriented approach.
 	Hibernate Criteria API provides Projection that we can use for aggregate functions such as sum(), min(), max() etc.
@@ -911,12 +933,24 @@ Q) what is inheritance in hibernate?
 	Table Per Hierarchy :In table per hierarchy mapping, single table is required to map the whole hierarchy, an extra column (known as discriminator 	column) is added to identify the class. But nullable values are stored in the table .
 	Table Per Concrete class: In case of table per concrete class, tables are created as per class. But duplicate column is added in subclass tables.
 	Table Per Subclass: In this strategy, tables are created as per class but related by foreign key. So there are no duplicate columns.
-	
+
 Q) Tread executer frame work and explain it?
 Q) How do you migrate the JDBC to hibernate?
 
 
 ====================================================================Spring boot==========================================================
+Q What is dependency injection in Spring?
+	It is design pattern where spring framework automatically creates and supplies the objects(called beans) that class needs to function, rather than 	class creating them itself. Dependency injection we can achieve three ways
+	Constructor injection:
+		Dependencies are passed as a parameter to the class constructor(@Autowire is optional  if there is only one contrcutor)
+		Dependency choice is for mandatory dependencies. allows fields to be final(immutable) and makes unit testing is easy
+	Setter injection:
+		Dependencies are passed via public setter methods annotated with @Autowired after the object is created
+		Useful for optional dependencies or when a dependency need to be reconfigured later
+	Field injection:
+		@Autowired is placed directly above a class field, and spring injects its using reflection.
+		Generally avoided in production code. While concise hides dependencies and makes unit testing harder without a spring container.
+
 Q What are the major benefits springboot over spring?
   AutoConfiguration : Auto-confgiuration provides sensible defaults based on your dependencies.
   Dependencies : Start dependencies bundle common, compatiable libraries.
