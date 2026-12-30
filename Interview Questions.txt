@@ -1,4 +1,11 @@
 
+Q SOLID design principles?
+	• S — Single Responsibility (SRP): Keep one reason to change per class—split concerns like calculation, persistence, and formatting into separate 					   types.
+	• O — Open/Closed (OCP): Add new behavior by extending code (interfaces, composition, decorators) instead of editing working classes.
+	• L — Liskov Substitution (LSP): Make sure subclasses can replace base classes without breaking expectations or throwing surprise unsupported 						 errors.
+	• I — Interface Segregation (ISP): Favor small, targeted interfaces so classes aren't forced to implement methods they don't use.
+	• D — Dependency Inversion (DIP): Have high-level and low-level modules depend on abstractions, not concrete implementations (wiring them up via 		dependency injection)
+
 Q How to collect all db calls result and consolidate the all calls result?
 	Node.js / TypeScript. Use Promise.all([query1(), query2(), query3()]) to run queries simultaneously.
 	Java (Spring Boot). Use	CompletableFuture.allOf(...) to execute asynchronous repository calls in parallel.
@@ -476,7 +483,6 @@ Q) How to create custom exception in java?
 	}
 Q) What is the difference between throws and throw?
 	Throw:     Java throw keyword is used throw an exception explicitly in the code, inside the function or the block of code.
-		   Using throws keyword, we can declare both checked and unchecked exceptions. However, the throws keyword can be used to propagate checked 		   exceptions only.
 		   The throw keyword is followed by an instance of Exception to be thrown.
 		   throw is used within the method.
 		   We are allowed to throw only one exception at a time i.e. we cannot throw multiple exceptions.
@@ -485,6 +491,7 @@ Q) What is the difference between throws and throw?
 		   The throws keyword is followed by class names of Exceptions to be thrown.
 		   throws is used with the method signature.
 		   We can declare multiple exceptions using throws keyword that can be thrown by the method. For example, main() throws IOException, 			   SQLException.
+		   Using throws keyword, we can declare both checked and unchecked exceptions. However, the throws keyword can be used to propagate checked 		   exceptions only.
 
 Q) Can we achieve polymorphism using interfaces?
 	Yes
@@ -953,6 +960,26 @@ Q What is dependency injection in Spring?
 	Field injection:
 		@Autowired is placed directly above a class field, and spring injects its using reflection.
 		Generally avoided in production code. While concise hides dependencies and makes unit testing harder without a spring container.
+
+Q Spring boot internals?
+	Spring Boot works internally by executing SpringApplication.run() to bootstrap an Inversion of Control (IoC) container, scan your classes, 	automatically configure beans based on class path dependencies, and launch an embedded web server.
+
+Q Spring bean lifecycle methods?
+	The Spring Boot bean lifecycle is the end-to-end process managed by the Spring IoC container to instantiate, configure, initialize, and destroy a 	bean. Understanding this sequence helps you safely run setup logic after dependencies are injected and clean up resources before the application 	shuts down.
+  1 Instantiation:  	The Spring container scans for bean definitions (via @Component, @Bean, etc.) and creates the bean instance using its constructor or 			a factory method.
+  2 Populate properties: Spring injects required dependencies into the bean via constructors, setters, or fields
+  3 Aware Interfaces:	If the bean implements Aware interfaces (such as BeanNameAware, BeanFactoryAware, or ApplicationContextAware), Spring passes 				container metadata to the bean.
+  4 Pre-initializationn :Spring invokes postProcessBeforeInitialization() on any registered BeanPostProcessor implementations
+  5 Initialization Callbacks: Spring runs custom initialization logic in this strict order:
+				Methods annotated with @PostConstruct 
+				afterPropertiesSet() from the InitializingBean interface
+				Custom initMethod defined in @Bean(initMethod = "...")
+  6 Post-initialization:  Spring invokes postProcessAfterInitialization(). This is where Spring wraps beans in AOP proxies for features like @Transactional 			  or @Async
+  7 Destruction Callbacks. When the container closes, Spring runs cleanup logic in this exact order:
+				• Methods annotated with @PreDestroy
+				• destroy() from the DisposableBean interface
+				Custom destroyMethod defined in @Bean(destroyMethod = "...") (or an inferred close() / shutdown() method)
+
 
 Q What are the major benefits springboot over spring?
   AutoConfiguration : Auto-confgiuration provides sensible defaults based on your dependencies.
